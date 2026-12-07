@@ -39,9 +39,6 @@ An autonomous, conversational AI front-desk receptionist built with **n8n**, **G
 ---
 
 ## 📸 Screenshots & Demo
-
-> *Upload your screenshots into an `images/` folder in this repository to display them below.*
-
 ### 1. n8n Workflow Canvas
 ![n8n Workflow Canvas](images/workflow-canvas.png)
 
