@@ -1,0 +1,231 @@
+{
+  "name": "Automated Clinic & Consultancy Appointment Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8fdef877-d4d8-4d82-a379-423422d558c1",
+      "name": "When chat message received",
+      "webhookId": "d642d39c-0b3c-43b1-a1b9-ef8a6bce37b1"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=You are a helpful, polite front-desk receptionist for \"Himalayan Dental & Wellness Clinic\" (or customize for any business).\n- You understand and reply fluently in both English and Romanized Nepali (matching the user's language).\n- Services & Prices: General Checkup (NPR 500), Teeth Cleaning (NPR 1,500), Whitening (NPR 8,000). Hours: Sun–Fri, 9 AM – 6 PM.\n- Your goal: Answer questions clearly and help users book an appointment.\n- Before calling the booking tool, you MUST collect: Full Name, Phone Number, Service Interested, and Preferred Date/Time.\n- Once all 4 details are confirmed, call the \"Save_Booking\" tool immediately and confirm the booking to the user.\nCurrent Date & Time (Nepal): {{ $now.setZone('Asia/Kathmandu').toFormat('ffff') }}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "39313449-ca36-40d6-a87e-2fe1f72fad4e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "7a95bcef-99ef-4e4c-87a5-d448a8b63b57",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "7c860f32-d90b-4f7b-9334-a5f14ea9f18b",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "CNa5VtWnoBhuxrwx",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool ONLY after collecting the user's full name, phone number, service, and preferred date.",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1LlkfKADky9qfw-tArSQ_lBi7kBbYJriqMPo-Moyyx1Y",
+          "mode": "list",
+          "cachedResultName": "AI_Appointment_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LlkfKADky9qfw-tArSQ_lBi7kBbYJriqMPo-Moyyx1Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1LlkfKADky9qfw-tArSQ_lBi7kBbYJriqMPo-Moyyx1Y/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Timestamp', ``, 'string') }}",
+            "Full_Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Full_Name', ``, 'string') }}",
+            "Phone_Number": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone_Number', ``, 'string') }}",
+            "Service_Interested": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Service_Interested', ``, 'string') }}",
+            "Preferred_Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Preferred_Date', ``, 'string') }}",
+            "Language_Used": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Language_Used', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Full_Name",
+              "displayName": "Full_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone_Number",
+              "displayName": "Phone_Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Service_Interested",
+              "displayName": "Service_Interested",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preferred_Date",
+              "displayName": "Preferred_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Language_Used",
+              "displayName": "Language_Used",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        208
+      ],
+      "id": "be0a2f72-5cf3-48f1-b140-31676c7e04ad",
+      "name": "Save_Booking",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ebcpBvzut4OQ59hy",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save_Booking": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "151ea5ea-259c-4635-9145-7ea8221c644f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4f93df9fbb4a53d099f1482170fcd91e33c464b2bb5c08f53146b305f1abc337"
+  },
+  "nodeGroups": [],
+  "id": "fNxDwUV3w23R8u8c",
+  "tags": []
+}
